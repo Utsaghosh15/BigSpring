@@ -4,6 +4,9 @@
 !.env.example
 !**/.env.example
 
+# Backend local config (same as .env anywhere; listed explicitly)
+backend/.env
+
 # Dependencies
 node_modules/
 
