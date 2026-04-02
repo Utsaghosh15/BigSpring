@@ -1,0 +1,12 @@
+{
+  "name": "bigspring-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:build-all && npm run dev:serve-all",
+    "dev:build-all": "concurrently -m 5 -c auto --kill-others-on-fail \"npm run build --prefix shell\" \"npm run build --prefix auth\" \"npm run build --prefix chat\" \"npm run build --prefix results\" \"npm run build --prefix history\"",
+    "dev:serve-all": "concurrently -n shell,auth,chat,results,history -c auto \"npm run dev:serve --prefix shell\" \"npm run dev:serve --prefix auth\" \"npm run dev:serve --prefix chat\" \"npm run dev:serve --prefix results\" \"npm run dev:serve --prefix history\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
